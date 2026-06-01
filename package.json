@@ -1,0 +1,14 @@
+{
+  "name": "roboforge",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "frontend:typecheck": "npm --prefix frontend run typecheck",
+    "backend:dev": "cd backend && python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "backend:test": "cd backend && python -m pytest -q",
+    "seed": "cd backend && python -m app.scripts.seed"
+  }
+}

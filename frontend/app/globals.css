@@ -1,0 +1,424 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 22% 6%;
+  --foreground: 40 30% 96%;
+  --card: 220 18% 9%;
+  --card-foreground: 40 30% 96%;
+  --popover: 220 18% 9%;
+  --popover-foreground: 40 30% 96%;
+  --primary: 36 96% 54%;
+  --primary-foreground: 220 22% 8%;
+  --secondary: 217 18% 17%;
+  --secondary-foreground: 40 30% 96%;
+  --muted: 220 14% 15%;
+  --muted-foreground: 218 12% 67%;
+  --accent: 205 90% 58%;
+  --accent-foreground: 220 22% 8%;
+  --destructive: 0 72% 55%;
+  --destructive-foreground: 40 30% 96%;
+  --border: 220 14% 20%;
+  --input: 220 14% 20%;
+  --ring: 36 96% 54%;
+  --radius: 0.5rem;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 24% 5%, rgba(245, 158, 11, 0.14), transparent 32rem),
+    radial-gradient(circle at 84% 8%, rgba(56, 189, 248, 0.1), transparent 26rem),
+    radial-gradient(circle at 50% 58%, rgba(245, 158, 11, 0.05), transparent 34rem),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.35);
+  color: white;
+}
+
+.grid-surface {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.lab-panel {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.06), transparent 12rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.18);
+}
+
+.feature-card,
+.course-card-motion,
+.featured-course-card,
+.recommended-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025)),
+    rgba(10, 14, 24, 0.86);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    background 220ms ease;
+}
+
+.feature-card::before,
+.course-card-motion::before,
+.featured-course-card::before,
+.recommended-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 0%, rgba(245, 158, 11, 0.12) 42%, transparent 72%);
+  transform: translateX(-90%);
+  transition: opacity 220ms ease;
+}
+
+.feature-card:hover,
+.course-card-motion:hover,
+.featured-course-card:hover,
+.recommended-card:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 0 34px rgba(245, 158, 11, 0.16);
+}
+
+.feature-card:hover::before,
+.course-card-motion:hover::before,
+.featured-course-card:hover::before,
+.recommended-card:hover::before {
+  opacity: 1;
+  animation: gradient-sweep 1.15s ease forwards;
+}
+
+.recommended-card {
+  border-color: rgba(245, 158, 11, 0.42);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14), transparent 16rem),
+    linear-gradient(180deg, rgba(245, 158, 11, 0.1), rgba(255, 255, 255, 0.025));
+  box-shadow: 0 0 36px rgba(245, 158, 11, 0.18);
+}
+
+.featured-course-card {
+  background:
+    radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.1), transparent 16rem),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025));
+}
+
+.featured-course-card::after,
+.course-card-motion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.32;
+  animation: grid-drift 9s linear infinite;
+}
+
+.moving-grid {
+  position: relative;
+  overflow: hidden;
+}
+
+.moving-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.5;
+  animation: grid-drift 7s linear infinite;
+}
+
+.circuit-corner {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  width: 3.4rem;
+  height: 2.2rem;
+  border-top: 1px solid rgba(245, 158, 11, 0.28);
+  border-right: 1px solid rgba(245, 158, 11, 0.28);
+  opacity: 0.7;
+}
+
+.circuit-corner::before {
+  content: "";
+  position: absolute;
+  left: 0.8rem;
+  top: -0.2rem;
+  height: 0.35rem;
+  width: 0.35rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.75);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+}
+
+.circuit-accent {
+  position: absolute;
+  width: 9rem;
+  height: 4rem;
+  border-left: 1px solid rgba(245, 158, 11, 0.22);
+  border-top: 1px solid rgba(245, 158, 11, 0.22);
+  opacity: 0.7;
+}
+
+.circuit-accent::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -0.25rem;
+  height: 0.45rem;
+  width: 0.45rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.65);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+}
+
+.circuit-accent-blue {
+  border-color: rgba(56, 189, 248, 0.18);
+}
+
+.circuit-accent-blue::after {
+  background: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+}
+
+.section-glow {
+  position: absolute;
+  pointer-events: none;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.08), transparent 65%);
+  filter: blur(8px);
+}
+
+.roadmap-line {
+  position: relative;
+}
+
+.roadmap-line::before {
+  content: "";
+  position: absolute;
+  left: 1.4rem;
+  right: 1.4rem;
+  top: 1.55rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.05), rgba(245, 158, 11, 0.38), rgba(56, 189, 248, 0.22), rgba(245, 158, 11, 0.05));
+  opacity: 0.6;
+}
+
+.roadmap-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.roadmap-node {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  height: 0.62rem;
+  width: 0.62rem;
+  border-radius: 999px;
+  background: rgb(245, 158, 11);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.62);
+  animation: node-pulse 2.5s ease-in-out infinite;
+}
+
+.progress-sweep {
+  width: 62%;
+  transform-origin: left;
+  animation: progress-scan 2.8s ease-in-out infinite;
+}
+
+.simulator-scanline {
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(245, 158, 11, 0.06) 48%, transparent 100%),
+    repeating-linear-gradient(180deg, transparent 0 8px, rgba(255, 255, 255, 0.025) 9px 10px);
+  animation: scanline 5.5s linear infinite;
+}
+
+.status-chip {
+  position: relative;
+  overflow: hidden;
+}
+
+.status-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.12), transparent);
+  transform: translateX(-100%);
+  animation: chip-scan 4.5s ease-in-out infinite;
+}
+
+.particle-node {
+  animation: particle-float 8s ease-in-out infinite;
+}
+
+.particle-node-blue {
+  animation-duration: 10s;
+  animation-delay: -2s;
+}
+
+.footer-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+
+.footer-energy-line {
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.7), rgba(56, 189, 248, 0.45), transparent);
+  animation: footer-line 5s ease-in-out infinite;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.shadow-glow {
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.22);
+}
+
+.focus-surface {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.6) rgba(255, 255, 255, 0.06);
+}
+
+@keyframes gradient-sweep {
+  from {
+    transform: translateX(-90%);
+  }
+  to {
+    transform: translateX(90%);
+  }
+}
+
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 56px 28px;
+  }
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes progress-scan {
+  0%,
+  100% {
+    transform: scaleX(0.38);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scanline {
+  from {
+    background-position: 0 -220px, 0 0;
+  }
+  to {
+    background-position: 0 260px, 0 0;
+  }
+}
+
+@keyframes chip-scan {
+  0%,
+  65% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes particle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0);
+    opacity: 0.75;
+  }
+}
+
+@keyframes footer-line {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(-12%);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(12%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .roadmap-line::before {
+    left: 1rem;
+    right: auto;
+    top: 1rem;
+    bottom: 1rem;
+    width: 1px;
+    height: auto;
+  }
+}
